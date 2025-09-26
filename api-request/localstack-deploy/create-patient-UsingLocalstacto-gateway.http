@@ -1,0 +1,13 @@
+### CREATE a new patient
+POST http://lb-4f42a1a6.elb.localhost.localstack.cloud:4004/patients
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "aamir khan",
+  "address": "pali hill ",
+  "dateOfBirth": "13-03-1965",
+  "registeredDate": "20-01-1981",
+  "email": "ak@enough.com"
+}
+###

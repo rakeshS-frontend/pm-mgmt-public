@@ -1,0 +1,15 @@
+### PUT request to example server
+PUT http://localhost:4000/api/v1/655b82d6-818f-4cca-b403-5685c34970a5
+Content-Type: application/json
+
+
+{
+  "name": "donald harmzada malania kutti",
+  "address": "LA USA",
+  "dateOfBirth": "20-11-1980",
+  "email": "er_uiqw123@outlook.com8e81",
+  "id": "655b82d6-818f-4cca-b403-5685c34970a5"
+}
+
+
+###

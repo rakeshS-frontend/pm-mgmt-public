@@ -1,0 +1,16 @@
+### PUT request to example server
+PUT http://lb-4f42a1a6.elb.localhost.localstack.cloud:4004/patients/0567c451-7100-46ba-91c3-b63f66dce0ca
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+{
+  "name": "shahrukh the fake khan",
+  "address": "Dubai",
+  "dateOfBirth": "20-11-1980",
+  "email": "fakezihidai@idiot.com",
+  "id": "0567c451-7100-46ba-91c3-b63f66dce0ca"
+}
+
+
+###

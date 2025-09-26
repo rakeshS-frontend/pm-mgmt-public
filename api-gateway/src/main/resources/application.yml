@@ -1,0 +1,52 @@
+server:
+  port: 4004
+
+
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: patient-service-route
+          uri: http://patient-service:4000
+          predicates:
+            - Path=/patients/**
+          filters:
+            - RewritePath=/patients(?<segment>/?.*), /api/v1${segment}
+            - JwtValidation
+
+        - id: auth-service-route
+          uri: http://auth-service:4005
+          predicates:
+            - Path=/login
+          filters:
+            - RewritePath=/login, /login
+
+        - id: auth-validate-route
+          uri: http://auth-service:4005
+          predicates:
+            - Path=/token
+          filters:
+            - RewritePath=/token, /token
+
+
+        - id: api-docs-auth-route
+          uri: http://auth-service:4005
+          predicates:
+            - Path=docs/auths/**
+          filters:
+            - RewritePath=/docs/auths/(?<segment>.*), /v3/api-docs/$\\{segment}
+
+
+
+logging:
+  level:
+    reactor:
+      netty:
+        http:
+          client:
+            HttpClient=DEBUG:
+
+auth:
+  service:
+    url: http://auth-service:4005

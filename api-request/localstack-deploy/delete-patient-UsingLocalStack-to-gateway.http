@@ -1,0 +1,4 @@
+### DELETE request to a patient by id
+DELETE http://lb-4f42a1a6.elb.localhost.localstack.cloud:4004/patients/de5f8368-7457-4296-8a61-4c6ab528d31d
+Authorization: Bearer {{token}}
+###
